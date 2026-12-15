@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adminisztrációs Központ | StrideLab</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="auth-page">
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          Stride<span>Lab</span>
+        </a>
+        <nav class="main-nav" aria-label="Admin navigáció">
+          <a href="/">Vásárlói oldal</a>
+          <a href="/account">Fiókom</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Éjszakai mód</button>
+          <button id="logout-button" class="secondary-btn" type="button">Kijelentkezés</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container admin-main">
+      <div class="section-heading split admin-heading">
+        <div>
+          <p class="eyebrow dark">ÜZLETI VEZÉRLŐPULT</p>
+          <h1>StrideLab Adminisztrációs Központ</h1>
+        </div>
+        <div class="admin-top-actions">
+          <button id="export-csv-button" class="secondary-btn" type="button">Katalógus CSV</button>
+          <button id="new-product-button" class="primary-btn" type="button">+ Új termék</button>
+        </div>
+      </div>
+
+      <section class="kpi-grid" aria-label="Üzleti mutatók">
+        <article class="kpi-card">
+          <span>Összes árbevétel</span>
+          <strong id="kpi-revenue">0 Ft</strong>
+          <small id="kpi-orders-total">0 rendelésből</small>
+        </article>
+        <article class="kpi-card">
+          <span>Aktív rendelések</span>
+          <strong id="kpi-active-orders">0</strong>
+          <small>Feldolgozás / szállítás alatt</small>
+        </article>
+        <article class="kpi-card">
+          <span>Készletfigyelő</span>
+          <strong id="kpi-low-stock">0</strong>
+          <small id="kpi-total-shoes">0 aktív modell</small>
+        </article>
+        <article class="kpi-card">
+          <span>Nyitott ajánlatkérések</span>
+          <strong id="kpi-open-inquiries">0</strong>
+          <small id="kpi-subscribers">0 hírlevél feliratkozó</small>
+        </article>
+      </section>
+
+      <div class="admin-tabs" role="tablist" aria-label="Admin nézetek">
+        <button type="button" class="admin-tab active" data-admin-tab="catalog" role="tab" aria-selected="true">Termékkatalógus</button>
+        <button type="button" class="admin-tab" data-admin-tab="orders" role="tab" aria-selected="false">Rendelések</button>
+        <button type="button" class="admin-tab" data-admin-tab="inquiries" role="tab" aria-selected="false">Ajánlatkérések</button>
+      </div>
+
+      <p id="admin-feedback" class="auth-feedback hidden" role="status"></p>
+
+      <div id="tab-catalog" class="admin-tab-panel">
+        <div class="admin-layout">
+          <section class="admin-list-section" aria-labelledby="admin-list-title">
+            <div class="admin-section-bar">
+              <h2 id="admin-list-title">Termékkatalógus kezelése</h2>
+              <input id="admin-search" type="search" placeholder="Keresés név, márka vagy SKU alapján..." />
+            </div>
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>SKU / Modell</th>
+                    <th>Márka</th>
+                    <th>Kategória</th>
+                    <th>Készlet</th>
+                    <th>Ár</th>
+                    <th>Művelet</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-product-list"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="product-editor" class="admin-editor hidden" aria-labelledby="product-editor-title">
+            <h2 id="product-editor-title">Új termék</h2>
+            <form id="product-form" class="admin-form">
+              <input name="id" type="hidden" />
+              <div class="admin-form-grid">
+                <label>Modell neve *<input name="name" required maxlength="120" /></label>
+                <label>Márka *<input name="brand" required maxlength="80" /></label>
+                <label>Kategória *<input name="category" required maxlength="80" /></label>
+                <label>Célcsoport<input name="gender" maxlength="80" placeholder="Unisex" /></label>
+                <label>Aktuális ár (Ft) *<input name="price" type="number" min="1" step="1" required /></label>
+                <label>Eredeti ár (opcionális)<input name="oldPrice" type="number" min="1" step="1" /></label>
+                <label>SKU kód<input name="sku" maxlength="40" placeholder="SL-NK-PG41" /></label>
+                <label>Raktárkészlet (pár)<input name="stock" type="number" min="0" step="1" value="15" /></label>
+                <label>Súly (g)<input name="weightG" type="number" min="50" step="1" value="270" /></label>
+                <label>Drop (mm)<input name="dropMm" type="number" min="0" max="30" step="1" value="8" /></label>
+                <label>Felület<input name="surface" maxlength="60" value="Aszfalt" /></label>
+                <label>Csillapítás<input name="cushioning" maxlength="60" value="Kiegyensúlyozott" /></label>
+                <label>Címke / Badge<input name="badge" maxlength="40" placeholder="Bestseller / Új" /></label>
+                <label>Kép URL<input name="image" type="url" /></label>
+              </div>
+              <label>Leírás<textarea name="description" rows="3"></textarea></label>
+              <div class="admin-form-actions">
+                <button class="primary-btn" type="submit">Mentés</button>
+                <button id="cancel-edit-button" class="secondary-btn" type="button">Mégsem</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+
+      <div id="tab-orders" class="admin-tab-panel hidden">
+        <div class="admin-section-bar">
+          <h2>Beérkezett rendelések</h2>
+          <button id="export-orders-csv" type="button" class="secondary-btn">Rendelések CSV</button>
+        </div>
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Rendelésszám</th>
+                <th>Vásárló</th>
+                <th>Tételek</th>
+                <th>Szállítás / Fizetés</th>
+                <th>Végösszeg</th>
+                <th>Státusz</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-list"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tab-inquiries" class="admin-tab-panel hidden">
+        <div class="admin-section-bar">
+          <h2>Ügyfélszolgálati és B2B ajánlatkérések</h2>
+        </div>
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Feladó</th>
+                <th>Téma / Cég</th>
+                <th>Üzenet</th>
+                <th>Státusz</th>
+              </tr>
+            </thead>
+            <tbody id="admin-inquiries-list"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <script src="/theme.js"></script>
+    <script src="/web-auth.js"></script>
+    <script src="/admin.js"></script>
+  </body>
+</html>

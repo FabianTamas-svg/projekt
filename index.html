@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StrideLab | Professzionális Futócipő Webáruház</title>
+    <meta
+      name="description"
+      content="StrideLab — prémium futócipők, személyre szabott cipőválasztó, gyors 48 órás szállítás és 30 napos futópróba-garancia."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="announcement-bar">
+      <div class="container announcement-wrap">
+        <p>
+          <strong>Ingyenes kiszállítás 35 000 Ft felett</strong> • 30 napos futópróba-garancia • Kuponkód:
+          <button type="button" class="promo-copy-chip" data-copy-promo="STRIDE10" title="Kattints a másoláshoz">STRIDE10 (-10%)</button>
+        </p>
+        <div class="announcement-actions">
+          <button id="open-track-modal" type="button" class="announcement-link">Rendeléskövetés</button>
+          <a href="/#kapcsolat" class="announcement-link">Céges / Klub ajánlat</a>
+        </div>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          Stride<span>Lab</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Fő navigáció">
+          <a href="/">Főoldal</a>
+          <a href="/#cipok">Katalógus</a>
+          <a href="/#valaszto">Cipőválasztó</a>
+          <a href="/#jellemzok">Előnyök</a>
+          <a href="/about">Rólunk</a>
+          <a href="/#kapcsolat">Kapcsolat</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a id="account-nav-link" class="account-nav-link" href="/login">Belépés</a>
+          <a id="admin-nav-link" class="admin-nav-link hidden" href="/admin">Admin</a>
+          <button class="icon-pill-btn" id="wishlist-button" type="button" aria-label="Kedvenc cipők">
+            <span aria-hidden="true">♡</span>
+            <span class="pill-label">Kedvencek</span>
+            <span id="wishlist-count" class="count-badge">0</span>
+          </button>
+          <button class="nav-button" id="cart-button" type="button">
+            Kosár <span id="cart-count">0</span>
+          </button>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Éjszakai mód</button>
+          <button class="mobile-menu-btn" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-label="Menü megnyitása">☰</button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" class="mobile-nav hidden" aria-label="Mobil navigáció">
+        <a href="/">Főoldal</a>
+        <a href="/#cipok">Katalógus</a>
+        <a href="/#valaszto">Cipőválasztó</a>
+        <a href="/#jellemzok">Előnyök</a>
+        <a href="/about">Rólunk</a>
+        <a href="/#kapcsolat">Kapcsolat</a>
+        <button type="button" class="mobile-nav-btn" data-open-track>Rendeléskövetés</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="fooldal" class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">2026 Tavasz–Nyár Kollekció • Hivatalos márkakereskedés</p>
+            <h1>Futás, amely minden lépésnél továbbvisz.</h1>
+            <p class="lead">
+              Laborban tesztelt futócipők városi tempóhoz, félmaratonhoz és mindennapi kilométerekhez — azonnali raktárkészletről, 48 órás kiszállítással.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-btn" href="/#cipok">Kollekció megtekintése</a>
+              <a class="secondary-btn" href="/#valaszto">Cipőválasztó teszt</a>
+            </div>
+            <ul class="hero-stats" aria-label="Üzleti mutatók">
+              <li><strong>12 400+</strong><span>aktív magyar futó</span></li>
+              <li><strong>4.9 / 5</strong><span>igazolt értékelés</span></li>
+              <li><strong>48 óra</strong><span>expressz szállítás</span></li>
+              <li><strong>30 nap</strong><span>futópróba-garancia</span></li>
+            </ul>
+          </div>
+
+          <div class="hero-visual" aria-label="Kiemelt futócipő">
+            <div class="shoe-card-visual">
+              <div class="badge">Kiemelt modell • -8%</div>
+              <img
+                src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80"
+                alt="Nike Pegasus 41 futócipő"
+              />
+              <div class="hero-floating-card">
+                <div>
+                  <span class="floating-kicker">Bestseller</span>
+                  <strong>Nike Pegasus 41</strong>
+                  <small>268 g • 10 mm drop • Aszfalt</small>
+                </div>
+                <div class="floating-price">
+                  <span>32 990 Ft</span>
+                  <button type="button" class="mini-cta" data-quick-shoe="1">Megnézem</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="brand-strip" aria-label="Forgalmazott márkák">
+        <div class="container brand-strip-inner">
+          <span class="brand-strip-label">Hivatalos partnereink:</span>
+          <div class="brand-pills">
+            <button type="button" class="brand-pill active" data-brand-quick="all">Összes márka</button>
+            <button type="button" class="brand-pill" data-brand-quick="Nike">Nike</button>
+            <button type="button" class="brand-pill" data-brand-quick="Adidas">Adidas</button>
+            <button type="button" class="brand-pill" data-brand-quick="Hoka">Hoka</button>
+            <button type="button" class="brand-pill" data-brand-quick="Asics">Asics</button>
+            <button type="button" class="brand-pill" data-brand-quick="Brooks">Brooks</button>
+            <button type="button" class="brand-pill" data-brand-quick="Saucony">Saucony</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="cipok" class="catalog container">
+        <div class="section-heading split">
+          <div>
+            <p class="eyebrow dark">Raktárról, azonnal</p>
+            <h2>Teljes futócipő katalógus</h2>
+          </div>
+          <div class="catalog-summary-right">
+            <div class="quick-tabs" role="group" aria-label="Gyors szűrők">
+              <button type="button" class="quick-tab active" data-quick-filter="all">Mind</button>
+              <button type="button" class="quick-tab" data-quick-filter="sale">Akciós</button>
+              <button type="button" class="quick-tab" data-quick-filter="max-cushion">Extra csillapítás</button>
+              <button type="button" class="quick-tab" data-quick-filter="stable">Stabil</button>
+            </div>
+            <span class="product-count" id="product-count">0 darab</span>
+          </div>
+        </div>
+
+        <div id="loading" class="loading-box">Termékek betöltése...</div>
+        <div id="error-message" class="error-box hidden" role="alert"></div>
+
+        <div class="catalog-controls" aria-label="Termékek szűrése és rendezése">
+          <label>
+            Keresés
+            <input id="search-input" type="search" placeholder="Modell, márka, kategória vagy SKU..." />
+          </label>
+          <label>
+            Márka
+            <select id="brand-filter">
+              <option value="all">Minden márka</option>
+            </select>
+          </label>
+          <label>
+            Kategória
+            <select id="category-filter">
+              <option value="all">Minden kategória</option>
+            </select>
+          </label>
+          <label>
+            Rendezés
+            <select id="sort-select">
+              <option value="default">Alapértelmezett</option>
+              <option value="rating">Vásárlói értékelés</option>
+              <option value="price-asc">Ár: növekvő</option>
+              <option value="price-desc">Ár: csökkenő</option>
+              <option value="name">Név szerint</option>
+            </select>
+          </label>
+          <label class="checkbox-label">
+            <input id="sale-filter" type="checkbox" />
+            Csak akciós
+          </label>
+        </div>
+
+        <div id="shoe-list" class="product-grid" aria-live="polite"></div>
+        <p id="empty-state" class="empty-state hidden">Nincs a feltételeknek megfelelő termék. Próbálj másik szűrőt!</p>
+      </section>
+
+      <section id="valaszto" class="finder-section container">
+        <div class="finder-card">
+          <div class="finder-header">
+            <div>
+              <p class="eyebrow dark">Interaktív futólabor</p>
+              <h2>Találd meg a hozzád illő cipőt 10 másodperc alatt</h2>
+              <p class="finder-sub">Válaszd ki a futási szokásaidat, és valós készletből ajánljuk a legjobb modelleket.</p>
+            </div>
+            <span class="finder-badge">StrideLab Fit Engine</span>
+          </div>
+
+          <div class="finder-controls">
+            <label>
+              1. Heti táv / Cél
+              <select id="finder-goal">
+                <option value="daily">Mindennapi 5–10 km edzések</option>
+                <option value="long">Félmaraton / Maraton hosszú táv</option>
+                <option value="tempo">Gyors tempó és dinamika</option>
+              </select>
+            </label>
+            <label>
+              2. Fő igény a talpban
+              <select id="finder-feel">
+                <option value="balanced">Kiegyensúlyozott, sokoldalú</option>
+                <option value="max">Maximális puhaság és védelem</option>
+                <option value="stability">Extra boka- és boltozati stabilitás</option>
+              </select>
+            </label>
+            <label>
+              3. Tervezett keret
+              <select id="finder-budget">
+                <option value="all">Bármilyen árkategória</option>
+                <option value="under35">35 000 Ft alatt</option>
+                <option value="mid">35 000 – 45 000 Ft</option>
+                <option value="premium">45 000 Ft felett (Pro)</option>
+              </select>
+            </label>
+            <button id="finder-submit" type="button" class="primary-btn">Ajánlás kérése</button>
+          </div>
+
+          <div id="finder-results" class="finder-results" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="jellemzok" class="features container">
+        <div class="section-heading">
+          <p class="eyebrow dark">Miért válassz minket?</p>
+          <h2>Céges minőség, futókra szabott garanciával.</h2>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-box">
+            <span class="feature-icon" aria-hidden="true">⚡</span>
+            <h3>48 órás expressz szállítás</h3>
+            <p>A 14:00-ig leadott rendeléseket még aznap összekészítjük budapesti logisztikai központunkban.</p>
+          </article>
+          <article class="feature-box">
+            <span class="feature-icon" aria-hidden="true">🛡️</span>
+            <h3>30 napos futópróba</h3>
+            <p>Nem lett jó a méret vagy a csillapítás? 30 napon belül díjmentesen cseréljük másik modellre.</p>
+          </article>
+          <article class="feature-box">
+            <span class="feature-icon" aria-hidden="true">🧪</span>
+            <h3>Eredetiség és szakértő tanács</h3>
+            <p>Minden pár 100%-ban hivatalos gyártói forrásból származik, szakképzett futótanácsadással.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="promo container">
+        <div class="promo-content">
+          <div>
+            <p class="eyebrow">Futóklub &amp; Céges Sportprogram</p>
+            <h2>Csapatkedvezmény egyesületeknek és vállalatoknak.</h2>
+            <p class="promo-sub">5 pár feletti rendelésnél egyedi B2B árazás, méretpróba-csomag és áfás számlázás.</p>
+          </div>
+          <a href="/#kapcsolat" class="primary-btn">Kérjen ajánlatot</a>
+        </div>
+      </section>
+    </main>
+
+    <section id="kapcsolat" class="contact-section container">
+      <div class="contact-layout">
+        <div class="contact-aside">
+          <p class="eyebrow dark">Ügyfélszolgálat &amp; B2B</p>
+          <h2>Kérjen személyre szabott ajánlatot.</h2>
+          <p class="contact-intro">
+            Kérdése van a megfelelő méretről, pronációról, vagy céges sportnapra rendelne csapatának? Szakértőink 1 munkanapon belül válaszolnak.
+          </p>
+          <div class="company-details-card">
+            <div>
+              <strong>StrideLab Sport Kft.</strong>
+              <span>1134 Budapest, Váci út 45. (Bemutatóterem)</span>
+            </div>
+            <div>
+              <strong>Nyitvatartás</strong>
+              <span>H–P: 09:00–19:00 • Szo: 10:00–16:00</span>
+            </div>
+            <div>
+              <strong>Közvetlen elérhetőség</strong>
+              <span>hello@stridelab.hu • +36 1 555 0192</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="contact-form" class="contact-form">
+          <label>
+            Név
+            <input id="contact-name" name="name" type="text" autocomplete="name" required />
+          </label>
+          <label>
+            E-mail-cím
+            <input id="contact-email" name="email" type="email" autocomplete="email" required />
+          </label>
+          <label>
+            Cég vagy futóklub (opcionális)
+            <input id="contact-company" name="company" type="text" placeholder="Pl. RunClub Budapest" />
+          </label>
+          <label>
+            Téma
+            <select id="contact-topic" name="topic">
+              <option value="Egyéni ajánlatkérés">Egyéni ajánlatkérés / mérettanács</option>
+              <option value="Céges / Futóklub megrendelés">Céges / Futóklub csapatrendelés</option>
+              <option value="Méretcsere és garancia">Méretcsere és garancia</option>
+              <option value="Egyéb kérdés">Egyéb kérdés</option>
+            </select>
+          </label>
+          <label class="message-field">
+            Üzenet
+            <textarea id="contact-message" name="message" rows="4" placeholder="Írja meg, milyen távra, terepre vagy mekkora csapatnak keres cipőt..." required></textarea>
+          </label>
+          <button class="primary-btn" type="submit">Ajánlatkérés elküldése</button>
+          <p id="contact-feedback" class="contact-feedback hidden" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <div class="brand">Stride<span>Lab</span></div>
+            <p>Adatvezérelt futócipő-szaküzlet és online áruház Budapest szívéből. Teljesítmény, komfort és szakértelem minden kilométeren.</p>
+            <p class="footer-legal">StrideLab Sport Kft. • Adószám: 28491023-2-41</p>
+          </div>
+
+          <div class="footer-col">
+            <h3>Navigáció</h3>
+            <a href="/">Főoldal</a>
+            <a href="/#cipok">Termékkatalógus</a>
+            <a href="/#valaszto">Cipőválasztó</a>
+            <a href="/about">Rólunk</a>
+          </div>
+
+          <div class="footer-col">
+            <h3>Vásárlói információk</h3>
+            <button type="button" class="footer-link-btn" data-open-track>Rendeléskövetés</button>
+            <a href="/#jellemzok">30 napos cseregarancia</a>
+            <a href="/login">Vásárlói fiók</a>
+            <a href="/#kapcsolat">Ügyfélszolgálat</a>
+          </div>
+
+          <div class="footer-col">
+            <h3>Futóklub hírlevél</h3>
+            <p class="footer-news-desc">Iratkozz fel, és azonnal megkapod a 10%-os <strong>STRIDE10</strong> kuponkódot.</p>
+            <form id="newsletter-form" class="newsletter-form">
+              <input id="newsletter-email" type="email" placeholder="nev@email.hu" required aria-label="Hírlevél e-mail-cím" />
+              <button type="submit" class="primary-btn">Feliratkozás</button>
+            </form>
+            <p id="newsletter-feedback" class="newsletter-feedback hidden" role="status"></p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 StrideLab Sport Kft. Minden jog fenntartva.</span>
+          <span>Kuponok: STRIDE10 (-10%) • MARATON15 (-15% 60e Ft felett)</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Product Details Modal -->
+    <div id="details-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="details-title">
+      <div class="modal-content modal-content-lg">
+        <button class="close-button" data-close-modal type="button" aria-label="Bezárás">×</button>
+        <div class="details-image-wrap">
+          <img id="details-image" src="" alt="" />
+          <p id="details-image-fallback" class="details-image-fallback hidden">A termék képe jelenleg nem érhető el.</p>
+          <span id="details-badge" class="details-badge hidden"></span>
+        </div>
+        <div class="modal-copy">
+          <div class="modal-top-tags">
+            <span id="details-category" class="product-tag"></span>
+            <span id="details-sku" class="sku-tag"></span>
+          </div>
+          <h2 id="details-title"></h2>
+          <p id="details-meta" class="product-meta"></p>
+          <div id="details-rating" class="rating-row"></div>
+          <p id="details-description"></p>
+
+          <div id="details-specs" class="specs-grid"></div>
+
+          <div class="size-selector-block">
+            <div class="size-header">
+              <span>Válassz EU méretet:</span>
+              <span id="details-stock-badge" class="stock-pill"></span>
+            </div>
+            <div id="details-sizes" class="size-pills" role="group" aria-label="Elérhető cipőméretek"></div>
+          </div>
+
+          <div class="modal-price-action">
+            <div>
+              <span id="details-old-price" class="old-price hidden"></span>
+              <strong id="details-price" class="price"></strong>
+            </div>
+            <div class="modal-btn-group">
+              <button id="details-wishlist-button" class="secondary-btn" type="button">♡ Kedvenc</button>
+              <button id="details-cart-button" class="buy-btn" type="button">Kosárba teszem</button>
+            </div>
+          </div>
+
+          <div class="reviews-section">
+            <h3>Vásárlói vélemények</h3>
+            <div id="details-reviews-list" class="reviews-list"></div>
+            <form id="review-form" class="review-form">
+              <h4>Írj értékelést erről a cipőről</h4>
+              <div class="review-form-row">
+                <input id="review-author" type="text" placeholder="Neved" maxlength="60" required />
+                <select id="review-rating" aria-label="Csillagok száma">
+                  <option value="5">★★★★★ (5)</option>
+                  <option value="4">★★★★☆ (4)</option>
+                  <option value="3">★★★☆☆ (3)</option>
+                  <option value="2">★★☆☆☆ (2)</option>
+                  <option value="1">★☆☆☆☆ (1)</option>
+                </select>
+              </div>
+              <textarea id="review-comment" rows="2" placeholder="Hogyan teljesített futás közben?" minlength="5" maxlength="600" required></textarea>
+              <button type="submit" class="secondary-btn">Vélemény beküldése</button>
+              <p id="review-feedback" class="review-feedback hidden" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Tracking Modal -->
+    <div id="track-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="track-title">
+      <div class="modal-content modal-content-narrow">
+        <button class="close-button" data-close-track type="button" aria-label="Bezárás">×</button>
+        <div class="modal-copy full-width">
+          <p class="eyebrow dark">Ügyfélportál</p>
+          <h2 id="track-title">Rendelés állapotának követése</h2>
+          <p>Add meg a visszaigazoló e-mailben kapott rendelésszámot (pl. SL-2026-...) és az e-mail-címed.</p>
+          <form id="track-form" class="track-form">
+            <label>Rendelésszám<input id="track-order-number" type="text" placeholder="SL-2026-123456" required /></label>
+            <label>E-mail-cím<input id="track-email" type="email" placeholder="nev@email.hu" required /></label>
+            <button type="submit" class="primary-btn">Rendelés keresése</button>
+          </form>
+          <div id="track-result" class="track-result hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wishlist Modal -->
+    <div id="wishlist-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="wishlist-title">
+      <div class="modal-content modal-content-narrow">
+        <button class="close-button" data-close-wishlist type="button" aria-label="Bezárás">×</button>
+        <div class="modal-copy full-width">
+          <p class="eyebrow dark">Elmentett modellek</p>
+          <h2 id="wishlist-title">Kedvenc futócipőim</h2>
+          <div id="wishlist-items" class="wishlist-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart & Checkout Drawer -->
+    <div id="cart-backdrop" class="cart-backdrop" aria-hidden="true"></div>
+    <aside id="cart-panel" class="cart-panel" aria-labelledby="cart-title">
+      <div class="cart-header">
+        <div>
+          <h2 id="cart-title">Kosár &amp; Pénztár</h2>
+          <span class="cart-subtitle">30 napos díjmentes cseregarancia</span>
+        </div>
+        <button id="close-cart" class="close-button" type="button" aria-label="Kosár bezárása">×</button>
+      </div>
+
+      <div id="shipping-progress" class="shipping-progress"></div>
+
+      <div class="cart-scroll-body">
+        <div id="cart-items"></div>
+
+        <div class="promo-box">
+          <label for="promo-code-input">Kuponkód</label>
+          <div class="promo-input-row">
+            <input id="promo-code-input" type="text" placeholder="Pl. STRIDE10 vagy MARATON15" />
+            <button id="apply-promo-btn" type="button" class="secondary-btn">Alkalmaz</button>
+          </div>
+          <p id="promo-feedback" class="promo-feedback hidden" role="status"></p>
+        </div>
+
+        <div class="checkout-fields">
+          <h3>Szállítási és fizetési adatok</h3>
+          <div class="checkout-grid-2">
+            <label>
+              Teljes név *
+              <input id="checkout-name" type="text" autocomplete="name" placeholder="Kovács Anna" required />
+            </label>
+            <label>
+              E-mail-cím *
+              <input id="checkout-email" type="email" autocomplete="email" placeholder="nev@example.com" required />
+            </label>
+          </div>
+          <div class="checkout-grid-2">
+            <label>
+              Telefonszám *
+              <input id="checkout-phone" type="tel" autocomplete="tel" placeholder="+36 30 123 4567" required />
+            </label>
+            <label>
+              Irányítószám *
+              <input id="checkout-postal" type="text" autocomplete="postal-code" placeholder="1134" required />
+            </label>
+          </div>
+          <div class="checkout-grid-2">
+            <label>
+              Város *
+              <input id="checkout-city" type="text" autocomplete="address-level2" placeholder="Budapest" required />
+            </label>
+            <label>
+              Utca, házszám / Átvételi pont *
+              <input id="checkout-address" type="text" autocomplete="street-address" placeholder="Váci út 45." required />
+            </label>
+          </div>
+          <div class="checkout-grid-2">
+            <label>
+              Átvételi mód *
+              <select id="checkout-shipping" required>
+                <option value="Házhozszállítás">Házhozszállítás (1 990 Ft / 35e felett ingyenes)</option>
+                <option value="Csomagautomata">Csomagautomata (1 990 Ft / 35e felett ingyenes)</option>
+                <option value="Személyes átvétel">Személyes átvétel — BP Váci út (0 Ft)</option>
+              </select>
+            </label>
+            <label>
+              Fizetési mód *
+              <select id="checkout-payment" required>
+                <option value="Online bankkártya">Online bankkártya</option>
+                <option value="Utánvét">Utánvét futárnál</option>
+                <option value="Céges átutalás">Céges átutalás (ÁFA-s számla)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="cart-summary-lines">
+        <div><span>Termékek részösszege</span><span id="cart-subtotal">0 Ft</span></div>
+        <div id="cart-discount-row" class="hidden"><span>Kuponkedvezmény</span><span id="cart-discount" class="discount-text">-0 Ft</span></div>
+        <div><span>Szállítási díj</span><span id="cart-shipping-fee">0 Ft</span></div>
+      </div>
+
+      <div class="cart-footer">
+        <div>
+          <span class="total-label">Fizetendő végösszeg</span>
+          <strong id="cart-total">0 Ft</strong>
+        </div>
+        <button id="checkout-button" class="primary-btn" type="button">Megrendelés leadása</button>
+      </div>
+      <p id="cart-feedback" class="cart-feedback hidden" role="status"></p>
+    </aside>
+
+    <div id="toast-banner" class="toast-banner hidden" role="status"></div>
+
+    <script src="/theme.js"></script>
+    <script src="/auth-nav.js"></script>
+    <script src="/app.js?v=4"></script>
+  </body>
+</html>

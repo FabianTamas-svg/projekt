@@ -1,0 +1,14 @@
+node_modules/
+.venv/
+.vs/
+
+# .NET build outputs
+bin/
+obj/
+publish/
+installer/release/
+installer/StrideLab-Desktop-Release/
+installer/output/
+
+# Runtime data
+*.log

@@ -1,0 +1,19 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="BgCanvas" Color="#0F1411" />
+  <SolidColorBrush x:Key="BgSurface" Color="#171E1A" />
+  <SolidColorBrush x:Key="BgSunken" Color="#212B25" />
+  <SolidColorBrush x:Key="BgHover" Color="#1D2721" />
+  <SolidColorBrush x:Key="TextPrimary" Color="#EDF4EF" />
+  <SolidColorBrush x:Key="TextSoft" Color="#CCDBD2" />
+  <SolidColorBrush x:Key="TextMuted" Color="#9AAFA2" />
+  <SolidColorBrush x:Key="BorderLine" Color="#2C3A31" />
+  <SolidColorBrush x:Key="BrandAccent" Color="#208861" />
+  <SolidColorBrush x:Key="BrandAccentHover" Color="#186D4D" />
+  <SolidColorBrush x:Key="BrandSoft" Color="#1F3328" />
+  <SolidColorBrush x:Key="BrandOutline" Color="#52B788" />
+  <SolidColorBrush x:Key="OnAccentMuted" Color="#C6E6D4" />
+  <SolidColorBrush x:Key="SaleRed" Color="#FF6B61" />
+  <SolidColorBrush x:Key="SaleSoft" Color="#361C1C" />
+  <SolidColorBrush x:Key="WarningAmber" Color="#F4B942" />
+</ResourceDictionary>

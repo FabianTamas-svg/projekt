@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bejelentkezés | StrideLab</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="auth-page">
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          Stride<span>Lab</span>
+        </a>
+        <nav class="main-nav" aria-label="Fő navigáció">
+          <a href="/">Vásárlói oldal</a>
+          <a href="/register">Fiók létrehozása</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Éjszakai mód</button>
+      </div>
+    </header>
+    <main class="container auth-main">
+      <section class="auth-intro">
+        <p class="eyebrow">STRIDELAB FIÓK</p>
+        <h1 id="login-title">Bejelentkezés</h1>
+        <p id="login-description">Vásárlói fiókoddal nyomon követheted rendeléseidet, elmentheted kedvenc cipőidet és kezelheted profilodat.</p>
+      </section>
+      <form id="login-form" class="contact-form auth-form">
+        <label>E-mail-cím<input name="email" type="email" autocomplete="username" required /></label>
+        <label>Jelszó<input name="password" type="password" autocomplete="current-password" required /></label>
+        <button class="primary-btn" type="submit">Belépés</button>
+        <p id="auth-error" class="auth-feedback hidden" role="alert"></p>
+        <p class="auth-switch">Nincs még fiókod? <a href="/register">Regisztráció</a></p>
+      </form>
+    </main>
+    <script src="/theme.js"></script>
+    <script src="/web-auth.js"></script>
+    <script src="/login.js"></script>
+  </body>
+</html>

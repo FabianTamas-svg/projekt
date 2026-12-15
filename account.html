@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fiókom | StrideLab</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="auth-page">
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          Stride<span>Lab</span>
+        </a>
+        <nav class="main-nav" aria-label="Fiók navigáció">
+          <a href="/">Webáruház</a>
+          <a href="/#cipok">Katalógus</a>
+          <a id="admin-link" class="hidden" href="/admin">Admin központ</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Éjszakai mód</button>
+          <button id="logout-button" class="secondary-btn" type="button">Kijelentkezés</button>
+        </div>
+      </div>
+    </header>
+    <main class="container account-main">
+      <section class="auth-intro">
+        <p class="eyebrow">VÁSÁRLÓI FIÓK</p>
+        <h1>Üdvözlünk, <span id="account-greeting">Futó</span>!</h1>
+      </section>
+
+      <div class="account-grid">
+        <section class="account-panel">
+          <p class="account-label">BEJELENTKEZETT PROFIL</p>
+          <h2 id="account-name"></h2>
+          <p id="account-email"></p>
+          <p id="account-role" class="role-badge"></p>
+
+          <form id="profile-form" class="profile-edit-form">
+            <label>
+              Megjelenített név módosítása
+              <input id="profile-display-name" type="text" maxlength="80" required />
+            </label>
+            <button type="submit" class="primary-btn">Név mentése</button>
+            <p id="profile-feedback" class="auth-feedback hidden" role="status"></p>
+          </form>
+        </section>
+
+        <section class="account-panel">
+          <p class="account-label">ELMENTETT KEDVENCEK</p>
+          <h2>Kedvenc futócipők</h2>
+          <div id="account-wishlist" class="account-wishlist"></div>
+        </section>
+      </div>
+
+      <section class="account-orders-section">
+        <div class="section-heading split">
+          <div>
+            <p class="eyebrow dark">RENDELÉSTÖRTÉNET</p>
+            <h2>Korábbi és aktív rendeléseim</h2>
+          </div>
+          <a href="/#cipok" class="secondary-btn">Új rendelés leadása</a>
+        </div>
+        <div id="account-orders" class="orders-list"></div>
+      </section>
+
+      <p id="auth-error" class="auth-feedback hidden" role="alert"></p>
+    </main>
+    <script src="/theme.js"></script>
+    <script src="/web-auth.js"></script>
+    <script src="/account.js"></script>
+  </body>
+</html>

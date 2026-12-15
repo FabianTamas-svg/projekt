@@ -1,0 +1,34 @@
+<Window x:Class="StrideLab.Desktop.OrderTrackWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Rendeléskövetés"
+        Width="480"
+        Height="410"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource BgSurface}">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="64" />
+    </Grid.RowDefinitions>
+
+    <StackPanel Grid.Row="0" Margin="26,20,26,10">
+      <TextBlock Text="Rendelés állapotának követése" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,14" />
+      <TextBlock Text="Rendelésszám (pl. SL-2026-123456)" FontSize="12" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+      <TextBox x:Name="OrderNumberBox" Style="{StaticResource ModernTextBox}" Margin="0,0,0,10" />
+      <TextBlock Text="E-mail-cím" FontSize="12" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+      <TextBox x:Name="EmailBox" Style="{StaticResource ModernTextBox}" Margin="0,0,0,12" />
+      <Border x:Name="ResultCard" Background="{DynamicResource BgSunken}" BorderBrush="{DynamicResource BorderLine}" BorderThickness="1" CornerRadius="12" Padding="12" Visibility="Collapsed">
+        <TextBlock x:Name="ResultText" Foreground="{DynamicResource TextPrimary}" FontSize="13" TextWrapping="Wrap" />
+      </Border>
+    </StackPanel>
+
+    <Border Grid.Row="1" Background="{DynamicResource BgCanvas}" BorderBrush="{DynamicResource BorderLine}" BorderThickness="0,1,0,0" Padding="24,0">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+        <Button Content="Bezárás" Style="{StaticResource SecondaryButton}" IsCancel="True" Margin="0,0,8,0" />
+        <Button Content="Keresés" Style="{StaticResource PrimaryButton}" IsDefault="True" Click="SearchBtn_Click" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>

@@ -1,0 +1,139 @@
+<Window x:Class="StrideLab.Desktop.ProductWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Termék adatai"
+        Width="640"
+        Height="740"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource BgSurface}">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="64" />
+    </Grid.RowDefinitions>
+
+    <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+      <StackPanel Margin="26,20,26,12">
+        <TextBlock x:Name="HeadingText" Text="Új termék felvétele" FontSize="21" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,16" />
+
+        <Grid Margin="0,0,0,10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="12" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <StackPanel Grid.Column="0">
+            <TextBlock Text="Modell neve *" FontSize="12" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+            <TextBox x:Name="NameBox" Style="{StaticResource ModernTextBox}" />
+          </StackPanel>
+          <StackPanel Grid.Column="2">
+            <TextBlock Text="Márka *" FontSize="12" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+            <TextBox x:Name="BrandBox" Style="{StaticResource ModernTextBox}" />
+          </StackPanel>
+        </Grid>
+
+        <Grid Margin="0,0,0,10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="12" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <StackPanel Grid.Column="0">
+            <TextBlock Text="Kategória *" FontSize="12" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+            <TextBox x:Name="CategoryBox" Style="{StaticResource ModernTextBox}" />
+          </StackPanel>
+          <StackPanel Grid.Column="2">
+            <TextBlock Text="Célcsoport" FontSize="12" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+            <TextBox x:Name="GenderBox" Style="{StaticResource ModernTextBox}" Text="Unisex" />
+          </StackPanel>
+        </Grid>
+
+        <Grid Margin="0,0,0,10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="12" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <StackPanel Grid.Column="0">
+            <TextBlock Text="SKU kód" FontSize="12" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+            <TextBox x:Name="SkuBox" Style="{StaticResource ModernTextBox}" />
+          </StackPanel>
+          <StackPanel Grid.Column="2">
+            <TextBlock Text="Címke / Badge" FontSize="12" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+            <TextBox x:Name="BadgeBox" Style="{StaticResource ModernTextBox}" />
+          </StackPanel>
+        </Grid>
+
+        <Grid Margin="0,0,0,10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="10" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="10" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <StackPanel Grid.Column="0">
+            <TextBlock Text="Készlet (pár)" FontSize="12" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+            <TextBox x:Name="StockBox" Style="{StaticResource ModernTextBox}" Text="15" />
+          </StackPanel>
+          <StackPanel Grid.Column="2">
+            <TextBlock Text="Súly (g)" FontSize="12" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+            <TextBox x:Name="WeightBox" Style="{StaticResource ModernTextBox}" Text="270" />
+          </StackPanel>
+          <StackPanel Grid.Column="4">
+            <TextBlock Text="Drop (mm)" FontSize="12" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+            <TextBox x:Name="DropBox" Style="{StaticResource ModernTextBox}" Text="8" />
+          </StackPanel>
+        </Grid>
+
+        <Grid Margin="0,0,0,10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="12" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <StackPanel Grid.Column="0">
+            <TextBlock Text="Felület" FontSize="12" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+            <TextBox x:Name="SurfaceBox" Style="{StaticResource ModernTextBox}" Text="Aszfalt" />
+          </StackPanel>
+          <StackPanel Grid.Column="2">
+            <TextBlock Text="Csillapítás" FontSize="12" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+            <TextBox x:Name="CushioningBox" Style="{StaticResource ModernTextBox}" Text="Kiegyensúlyozott" />
+          </StackPanel>
+        </Grid>
+
+        <Grid Margin="0,0,0,10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="12" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <StackPanel Grid.Column="0">
+            <TextBlock Text="Jelenlegi ár (Ft) *" FontSize="12" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+            <TextBox x:Name="PriceBox" Style="{StaticResource ModernTextBox}" />
+          </StackPanel>
+          <StackPanel Grid.Column="2">
+            <CheckBox x:Name="SaleCheck" Content="Akciós, eredeti ár (Ft)" Foreground="{DynamicResource TextMuted}" FontSize="12" Margin="0,0,0,4" Checked="SaleCheck_Changed" Unchecked="SaleCheck_Changed" />
+            <TextBox x:Name="OldPriceBox" Style="{StaticResource ModernTextBox}" IsEnabled="False" />
+          </StackPanel>
+        </Grid>
+
+        <TextBlock Text="Kép URL" FontSize="12" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+        <TextBox x:Name="ImageBox" Style="{StaticResource ModernTextBox}" Margin="0,0,0,10" />
+
+        <TextBlock Text="Leírás" FontSize="12" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+        <TextBox x:Name="DescriptionBox" Style="{StaticResource ModernTextBox}" Height="82" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" />
+
+        <TextBlock x:Name="ErrorText" Foreground="{DynamicResource SaleRed}" FontSize="12.5" Margin="0,10,0,0" TextWrapping="Wrap" />
+      </StackPanel>
+    </ScrollViewer>
+
+    <Border Grid.Row="1" Background="{DynamicResource BgCanvas}" BorderBrush="{DynamicResource BorderLine}" BorderThickness="0,1,0,0" Padding="24,0">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+        <Button Content="Mégsem" Style="{StaticResource SecondaryButton}" IsCancel="True" Margin="0,0,8,0" />
+        <Button Content="Mentés" Style="{StaticResource PrimaryButton}" IsDefault="True" Click="SaveBtn_Click" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>
