@@ -3,16 +3,19 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
+const net = require("node:net");
+const { spawn, execFileSync } = require("node:child_process");
 const { DatabaseSync } = require("node:sqlite");
 
+const projectRoot = path.resolve(__dirname, "..");
 const testDatabaseDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "stridelab-test-"));
 const testDatabasePath = path.join(testDatabaseDirectory, "test.sqlite");
-process.env.STRIDELAB_DB_PATH = testDatabasePath;
-process.env.STRIDELAB_ADMIN_EMAIL = "admin@example.test";
-process.env.STRIDELAB_ADMIN_PASSWORD = "Test-Admin-Password-123";
-const { server, bootstrapAdmin, closeDatabase } = require("../server");
+const adminEmail = "admin@example.test";
+const adminPassword = "Test-Admin-Password-123";
 
 let baseUrl;
+let backendProcess;
+let backendOutput = "";
 let createdId;
 let adminCookie;
 let userCookie;
@@ -21,22 +24,55 @@ function sessionCookie(response) {
   return response.headers.get("set-cookie")?.split(";")[0];
 }
 
- test.before(async () => {
-  await bootstrapAdmin();
-  await new Promise((resolve) => server.listen(0, resolve));
-  baseUrl = `http://127.0.0.1:${server.address().port}`;
+test.before(async () => {
+  execFileSync("dotnet", ["build", "desktop/StrideLab.Backend/StrideLab.Backend.csproj", "--no-restore"], { cwd: projectRoot, stdio: "pipe" });
+  const portServer = net.createServer();
+  await new Promise((resolve, reject) => portServer.listen(0, "127.0.0.1", resolve).once("error", reject));
+  const port = portServer.address().port;
+  await new Promise((resolve, reject) => portServer.close((error) => error ? reject(error) : resolve()));
+  baseUrl = `http://127.0.0.1:${port}`;
+  const backendDll = path.join(projectRoot, "desktop", "StrideLab.Backend", "bin", "Debug", "net10.0", "StrideLab.Backend.dll");
+  backendProcess = spawn("dotnet", [backendDll], {
+    cwd: projectRoot,
+    env: {
+      ...process.env,
+      PORT: String(port),
+      STRIDELAB_DB_PATH: testDatabasePath,
+      STRIDELAB_CONTENT_ROOT: projectRoot,
+      STRIDELAB_ADMIN_EMAIL: adminEmail,
+      STRIDELAB_ADMIN_PASSWORD: adminPassword,
+      ASPNETCORE_ENVIRONMENT: "Development"
+    },
+    stdio: ["ignore", "pipe", "pipe"]
+  });
+  backendProcess.stdout.on("data", (chunk) => { backendOutput += chunk.toString(); });
+  backendProcess.stderr.on("data", (chunk) => { backendOutput += chunk.toString(); });
+
+  let ready = false;
+  for (let attempt = 0; attempt < 80; attempt++) {
+    if (backendProcess.exitCode !== null) break;
+    try {
+      const response = await fetch(`${baseUrl}/api/health`);
+      if (response.ok) { ready = true; break; }
+    } catch { }
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  assert.ok(ready, `C# backend did not start. ${backendOutput}`);
+
   const response = await fetch(`${baseUrl}/api/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: process.env.STRIDELAB_ADMIN_EMAIL, password: process.env.STRIDELAB_ADMIN_PASSWORD })
+    body: JSON.stringify({ email: adminEmail, password: adminPassword })
   });
   assert.equal(response.status, 200);
   adminCookie = sessionCookie(response);
 });
 
 test.after(async () => {
-  await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
-  closeDatabase();
+  if (backendProcess && backendProcess.exitCode === null) {
+    backendProcess.kill();
+    await new Promise((resolve) => backendProcess.once("exit", resolve));
+  }
   fs.rmSync(testDatabaseDirectory, { recursive: true, force: true });
 });
 
@@ -69,7 +105,7 @@ test("a regisztráció user szerepet ad és a jelszót hashként tárolja", asyn
   try {
     const account = sqlite.prepare("SELECT password_hash FROM users WHERE email = ?").get(user.email);
     assert.notEqual(account.password_hash, "Test-User-Password-123");
-    assert.match(account.password_hash, /^[a-f0-9]+:[a-f0-9]+$/);
+    assert.match(account.password_hash, /^\$s2\$16384\$8\$1\$/);
   } finally {
     sqlite.close();
   }
@@ -110,11 +146,11 @@ test("a normál felhasználó olvashat, de nem módosíthat katalógust vagy nyi
 test("az admin bootstrap fiók megnyithatja az admin oldalt", async () => {
   const adminLoginPage = await fetch(`${baseUrl}/admin/login`);
   assert.equal(adminLoginPage.status, 200);
-  assert.match(await adminLoginPage.text(), /Adminisztrátori belépés|Bejelentkezés/);
+  assert.match(await adminLoginPage.text(), /id="app"/);
 
   const response = await fetch(`${baseUrl}/admin`, { headers: { Cookie: adminCookie } });
   assert.equal(response.status, 200);
-  assert.match(await response.text(), /Termékkatalógus kezelése/);
+  assert.match(await response.text(), /id="app"/);
 });
 
 test("a kijelentkezés visszavonja a sessiont", async () => {
@@ -222,12 +258,18 @@ test("GET /about egy saját oldalt ad vissza", async () => {
   assert.match(text, /StrideLab/i);
 });
 
-test("GET /theme.js kiszolgálja az éjszakai mód kapcsolóját", async () => {
-  const response = await fetch(`${baseUrl}/theme.js`);
-  const text = await response.text();
+test("a Vue SPA build tartalmazza a futó frontend JavaScript bundle-t", async () => {
+  const response = await fetch(`${baseUrl}/`);
+  const html = await response.text();
   assert.equal(response.status, 200);
-  assert.match(response.headers.get("content-type"), /javascript/);
-  assert.match(text, /data-theme-toggle/);
+  assert.match(html, /id="app"/);
+  const bundlePath = html.match(/src="([^"]+\.js)"/)?.[1];
+  assert.ok(bundlePath, "A Vue SPA JavaScript bundle hivatkozása hiányzik.");
+  const bundleResponse = await fetch(new URL(bundlePath, baseUrl));
+  const bundle = await bundleResponse.text();
+  assert.equal(bundleResponse.status, 200);
+  assert.match(bundleResponse.headers.get("content-type"), /javascript/);
+  assert.match(bundle, /stridelab-theme/);
 });
 
 test("az akciós ár nem lehet magasabb az eredeti árnál", async () => {

@@ -6,6 +6,8 @@ node_modules/
 bin/
 obj/
 publish/
+publish-check/
+frontend/dist/
 installer/release/
 installer/StrideLab-Desktop-Release/
 installer/output/

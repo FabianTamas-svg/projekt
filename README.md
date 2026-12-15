@@ -4,27 +4,28 @@ A StrideLab egy fiktív, reszponzív futócipő-webáruház. A projekt valószer
 
 ## Technológiák
 
-- HTML5, CSS3, JavaScript frontend
-- Node.js saját REST backend
-- SQLite perzisztens adatbázis (`data/stridelab.sqlite`, beépített `node:sqlite` modullal)
-- `db.json` egyszeri indulóadat-importhoz és frontend tartalékadatként
+- Vue 3 frontend Vite-tal fordítva (`frontend/`)
+- C# ASP.NET Core minimal REST backend (`desktop/StrideLab.Backend`)
+- SQLite perzisztens adatbázis (`data/stridelab.sqlite`, `Microsoft.Data.Sqlite` csomaggal)
+- `db.json` egyszeri indulóadat-importhoz az SQLite adatbázisba
 - C# konzolos kliens
 - C# WPF grafikus desktop kliens
-- Node.js beépített tesztfuttató
+- Node.js beépített tesztfuttató a C# API integrációs tesztjeihez
 - SQLite-alapú felhasználókezelés, scrypt jelszóhash és lejáró HttpOnly session
 
 ## Indítás
 
-A projekt mappájában, Node.js 22.13 vagy újabb verzióval:
+A backend futtatásához .NET 10 SDK vagy futtatókörnyezet szükséges. A projekt gyökeréből indítható közvetlenül:
 
 ```bash
-npm start
+dotnet run --project desktop/StrideLab.Backend/StrideLab.Backend.csproj
 ```
 
-Ez elindítja a saját REST szervert a `http://localhost:3000` címen. A webes kliens ugyanerről a címről érhető el: `http://localhost:3000`.
-Az első indításkor a szerver létrehozza a `data/stridelab.sqlite` adatbázist, és egyszer importálja bele a `db.json` termékeit. A további módosításokat már az SQLite adatbázis tárolja.
+Az `npm start` előbb lefordítja a Vue felületet, majd elindítja a C# backendet. Az ASP.NET Core API és a webes kliens alapértelmezésben a `http://localhost:3000` címen érhető el. A fejlesztői indítás a meglévő `data/stridelab.sqlite` adatbázist használja; üres adatbázis esetén egyszer importálja a `db.json` termékeit.
 
-A korábbi Live Serveres indítás is működik, de ilyenkor a frontend a fallback adatokat használhatja, ha az `/api/shoes` végpont nem ugyanazon a hoston érhető el.
+A Vue fejlesztői szerver külön is futtatható: `npm run dev:frontend` (http://localhost:5173). Az `/api` kéréseket automatikusan a localhost:3000 C# backendhez továbbítja. Kiadáshoz `npm run build:frontend` készíti el a `frontend/dist` állományait.
+
+A `PORT` környezeti változóval módosítható a port, a `STRIDELAB_DB_PATH` változóval pedig az SQLite adatbázis elérési útja.
 
 ## REST API
 
@@ -51,10 +52,10 @@ Az új regisztráció mindig `user` szerepet kap. Terméket létrehozni, módos�
 $env:STRIDELAB_ADMIN_EMAIL = "admin@stridelab.local"
 $env:STRIDELAB_ADMIN_PASSWORD = "Saját, legalább 12 karakteres jelszó"
 $env:STRIDELAB_ADMIN_DISPLAY_NAME = "StrideLab admin"
-npm start
+dotnet run --project desktop/StrideLab.Backend/StrideLab.Backend.csproj
 ```
 
-Ha ez az e-mail-cím még nem létezik, a szerver adminfiókot hoz létre. A jelszavak scrypt hashként tárolódnak, a HttpOnly session 12 óra után lejár. A környezeti változókat minden új szerverindítás előtt be kell állítani.
+Ha ez az e-mail-cím még nem létezik, a szerver adminfiókot hoz létre. A jelszavak scrypt hashként tárolódnak; a meglévő Node backend hash-eit az első sikeres bejelentkezés után a C# backend új formátumra cseréli. A HttpOnly session 12 óra után lejár. A környezeti változókat minden új szerverindítás előtt be kell állítani.
 
 ## Webes funkciók
 
@@ -85,7 +86,7 @@ dotnet run --project desktop/StrideLab.Console/StrideLab.Console.csproj
 dotnet run --project desktop/StrideLab.Desktop/StrideLab.Desktop.csproj
 ```
 
-A desktop kliensek a REST API-ról olvassák be a termékeket, ezért előbb az `npm start` parancsot kell futtatni.
+A desktop kliensek a REST API-ról olvassák be a termékeket, ezért előbb a C# backendet kell elindítani: `dotnet run --project desktop/StrideLab.Backend/StrideLab.Backend.csproj` vagy `npm start`.
 A WPF kliens modern, professzionális üzleti vezérlőpultot használ: oldalsó navigációval, kereshető és márka szerint szűrt terméklistával, rendezési lehetőségekkel, részletes termékpanellel, KPI-kártyákkal és egységes, reszponzív stílussal.
 
 ## Tesztelés
@@ -94,7 +95,7 @@ A WPF kliens modern, professzionális üzleti vezérlőpultot használ: oldalsó
 npm test
 ```
 
-Az automatikus tesztek a GET, POST, PUT, DELETE és hibás adatkezelési eseteket ellenőrzik. A teszteredmények és a teljes projektbemutató az egységes [szakvizsga dokumentumban](docs/StrideLab_vizsgadokumentum.docx) találhatók.
+Az automatikus tesztek lefordítják a Vue alkalmazást, elindítják a C# ASP.NET Core backendet ideiglenes SQLite-adatbázissal, majd a REST végpontokat és a Vue SPA kiszolgálását ellenőrzik. A futtatáshoz .NET 10 SDK és Node.js 22.13+ szükséges.
 
 ## Desktop telepítőkészlet készítése
 
@@ -104,7 +105,7 @@ Windows alatt PowerShellből futtatható:
 .\installer\build-release.ps1
 ```
 
-A szkript önállóan futtatható publish mappákat készít a konzolos és a WinForms klienshez. Ha az Inno Setup telepítve van, a szkript az `installer/StrideLab.iss` fájlból telepítőt is fordít. A részletes előfeltételek az [installer/README.md](installer/README.md) fájlban találhatók.
+A szkript lefordítja a Vue frontendet, publish mappát készít a C# REST backendhez, a konzolos klienshez és a WPF alkalmazáshoz, majd a Vue buildet a backend mellé csomagolja. Ha az Inno Setup telepítve van, telepítőt fordít, amely a C# backendet és az asztali klienst is elindítja. A részletes előfeltételek az [installer/README.md](installer/README.md) fájlban találhatók.
 
 ## Dokumentáció és beadási csomag
 
@@ -115,9 +116,8 @@ A szkript önállóan futtatható publish mappákat készít a konzolos és a Wi
 - [docs/StrideLab_vizsgadokumentum.docx](docs/StrideLab_vizsgadokumentum.docx) - egységes, 78 oldalas vizsgadokumentum
 - `data/stridelab.sqlite` - a futás közben használt SQLite adatbázis
 - `db.json` - indulóadat-forrás és frontend tartalékadat
-- `database.js` - SQLite séma, egyszeri seed-import és adatkezelő műveletek
-- `server.js` - REST szerver és adatkezelés
-- `index.html`, `style.css`, `app.js` - webes kliens
+- `desktop/StrideLab.Backend/` - C# ASP.NET Core REST API és SQLite-adatkezelés
+- `frontend/src/` - Vue 3 komponensek és Vite-konfiguráció
 - `desktop/` - C# konzolos és grafikus kliens
 
 ## Csapatmunka dokumentálása

@@ -2,13 +2,22 @@
   "name": "stridelab-webshop",
   "version": "1.0.0",
   "private": true,
-  "description": "StrideLab adatvezérelt futócipő webáruház REST backenddel",
+  "description": "StrideLab webáruház C# ASP.NET Core REST backenddel",
   "engines": {
     "node": ">=22.13.0"
   },
   "scripts": {
-    "build": "node --check server.js && node --check database.js && node --check auth.js",
-    "start": "node server.js",
-    "test": "node --test tests/*.test.js"
+    "build:frontend": "vite build --config frontend/vite.config.mjs",
+    "dev:frontend": "vite --config frontend/vite.config.mjs",
+    "build": "npm run build:frontend && dotnet build desktop/StrideLab.Backend/StrideLab.Backend.csproj -c Release",
+    "start": "npm run build:frontend && dotnet run --project desktop/StrideLab.Backend/StrideLab.Backend.csproj",
+    "test": "npm run build:frontend && node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "vite": "^8.4.4"
   }
 }

@@ -19,21 +19,17 @@ WizardStyle=modern
 [Files]
 Source: "{#RootDir}\release\StrideLab.Desktop\*"; DestDir: "{app}\Desktop"; Flags: recursesubdirs ignoreversion
 Source: "{#RootDir}\release\StrideLab.Console\*"; DestDir: "{app}\Console"; Flags: recursesubdirs ignoreversion
-Source: "{#RootDir}\..\server.js"; DestDir: "{app}\Backend"; Flags: ignoreversion
-Source: "{#RootDir}\..\db.json"; DestDir: "{app}\Backend"; Flags: ignoreversion
-Source: "{#RootDir}\..\package.json"; DestDir: "{app}\Backend"; Flags: ignoreversion
-Source: "{#RootDir}\..\index.html"; DestDir: "{app}\Backend"; Flags: ignoreversion
-Source: "{#RootDir}\..\about.html"; DestDir: "{app}\Backend"; Flags: ignoreversion
-Source: "{#RootDir}\..\app.js"; DestDir: "{app}\Backend"; Flags: ignoreversion
-Source: "{#RootDir}\..\style.css"; DestDir: "{app}\Backend"; Flags: ignoreversion
+Source: "{#RootDir}\release\StrideLab.Backend\*"; DestDir: "{app}\Backend"; Flags: recursesubdirs ignoreversion
 
 [Icons]
 Name: "{group}\StrideLab Desktop"; Filename: "{app}\Desktop\StrideLab.Desktop.exe"; WorkingDir: "{app}\Desktop"
 Name: "{group}\StrideLab Console"; Filename: "{app}\Console\StrideLab.Console.exe"; WorkingDir: "{app}\Console"
+Name: "{group}\StrideLab Backend"; Filename: "{app}\Backend\StrideLab.Backend.exe"; WorkingDir: "{app}\Backend"
 Name: "{commondesktop}\StrideLab Desktop"; Filename: "{app}\Desktop\StrideLab.Desktop.exe"; WorkingDir: "{app}\Desktop"
 
 [Dirs]
 Name: "{app}\Backend"
 
 [Run]
-Filename: "{app}\Desktop\StrideLab.Desktop.exe"; Description: "Start StrideLab Desktop"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\Backend\StrideLab.Backend.exe"; Description: "Start StrideLab C# Backend"; WorkingDir: "{app}\Backend"; Flags: nowait postinstall skipifsilent runhidden
+Filename: "{app}\Desktop\StrideLab.Desktop.exe"; Description: "Start StrideLab Desktop"; WorkingDir: "{app}\Desktop"; Flags: nowait postinstall skipifsilent
