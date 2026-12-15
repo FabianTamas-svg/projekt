@@ -956,7 +956,7 @@ html.theme-transitioning *::after {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 14px;
 }
 
 .price-box {
@@ -979,7 +979,7 @@ html.theme-transitioning *::after {
 
 .card-actions {
   display: flex;
-  gap: 6px;
+  gap: 10px;
 }
 
 .details-btn {
