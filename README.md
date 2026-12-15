@@ -25,7 +25,7 @@ Az `npm start` előbb lefordítja a Vue felületet, majd elindítja a C# backend
 
 A Vue fejlesztői szerver külön is futtatható: `npm run dev:frontend` (http://localhost:5173). Az `/api` kéréseket automatikusan a localhost:3000 C# backendhez továbbítja. Kiadáshoz `npm run build:frontend` készíti el a `frontend/dist` állományait.
 
-A `PORT` környezeti változóval módosítható a port, a `STRIDELAB_DB_PATH` változóval pedig az SQLite adatbázis elérési útja.
+A `PORT` környezeti változóval módosítható a port, a `STRIDELAB_DB_PATH` változóval pedig az SQLite adatbázis elérési útja. Telepített környezetben az adatbázis alapértelmezett helye az `App_Data/data/stridelab.sqlite`, amely az alkalmazás írható adatkönyvtárában tartja az adatokat.
 
 ## REST API
 

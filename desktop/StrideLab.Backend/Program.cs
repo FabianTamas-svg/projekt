@@ -29,7 +29,7 @@ var staticRoot = Directory.Exists(vueBuildRoot)
 var isSourceCheckout = File.Exists(Path.Combine(contentRoot, "desktop", "StrideLab.Backend", "StrideLab.Backend.csproj"));
 var defaultDataRoot = isSourceCheckout
     ? contentRoot
-    : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "StrideLab");
+    : Path.Combine(contentRoot, "App_Data");
 var databasePath = Environment.GetEnvironmentVariable("STRIDELAB_DB_PATH") ?? Path.Combine(defaultDataRoot, "data", "stridelab.sqlite");
 var store = new Store(databasePath, Path.Combine(contentRoot, "db.json"));
 var startedAt = Stopwatch.StartNew();
