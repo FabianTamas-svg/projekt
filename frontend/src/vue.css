@@ -3,10 +3,11 @@
 .success-banner { margin-top: 1rem; padding: 1rem 1.25rem; border-radius: 14px; background: #e8f7ed; color: #14532d; display: flex; justify-content: space-between; gap: 1rem; }
 .success-banner button, .modal-close { border: 0; background: transparent; font-size: 1.5rem; cursor: pointer; }
 .auth-page, .about-page { min-height: 60vh; display: grid; place-items: center; padding-top: 4rem; padding-bottom: 4rem; }
-.auth-card { width: min(100%, 520px); padding: 2rem; background: #fff; border: 1px solid #e6e9ed; border-radius: 22px; box-shadow: 0 20px 60px #10203312; }
+.auth-card { width: min(100%, 520px); padding: 2rem; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
+.auth-card a { color: var(--primary); font-weight: 700; text-decoration: underline; text-underline-offset: .15em; }
 .auth-card h1, .account-page h1, .admin-page h1, .about-page h1 { font-family: "Plus Jakarta Sans", sans-serif; }
 .auth-form, .checkout-form, .contact-form, .admin-product-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
-.auth-form label, .checkout-form label, .contact-form label, .admin-product-form label, .inline-form label { display: grid; gap: .45rem; color: #53606d; font-size: .9rem; font-weight: 600; }
+.auth-form label, .checkout-form label, .contact-form label, .admin-product-form label, .inline-form label { display: grid; gap: .45rem; color: var(--muted); font-size: .9rem; font-weight: 600; }
 .auth-form input, .checkout-form input, .checkout-form select, .contact-form input, .contact-form select, .contact-form textarea, .admin-product-form input, .inline-form input, .promo-form input, .newsletter-section input { width: 100%; padding: .8rem .9rem; border: 1px solid #d8dee5; border-radius: 10px; font: inherit; background: white; color: #18212b; }
 .auth-form .primary-btn, .checkout-form .primary-btn, .contact-form .primary-btn { align-self: end; }
 .account-page, .admin-page { padding-top: 3rem; padding-bottom: 5rem; }
