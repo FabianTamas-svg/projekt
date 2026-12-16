@@ -210,6 +210,7 @@ app.MapPost("/api/orders", (HttpContext context, OrderCreateInput input) =>
     if (name.Length == 0) return Error(400, "A megrendelő nevének megadása kötelező.");
     if (!IsValidEmail(email)) return Error(400, "Érvényes e-mail-cím megadása kötelező.");
     if (phone.Length == 0) return Error(400, "A telefonszám megadása kötelező.");
+    if (!IsValidHungarianPhone(phone)) return Error(400, "Adj meg érvényes magyar telefonszámot, például: +36 30 123 4567.");
     if (postal.Length == 0 || city.Length == 0) return Error(400, "Az irányítószám és a város megadása kötelező.");
     if (address.Length < 4) return Error(400, "A szállítási cím vagy átvételi pont megadása kötelező.");
     if (input.Items is not { Count: > 0 }) return Error(400, "A kosár üres, legalább egy termék szükséges a rendeléshez.");
@@ -340,6 +341,25 @@ static bool IsValidEmail(string? email)
     if (string.IsNullOrWhiteSpace(email) || email.Length > 254) return false;
     try { return new MailAddress(email.Trim()).Address == email.Trim() && email.Contains('@') && email[(email.LastIndexOf('@') + 1)..].Contains('.'); }
     catch (FormatException) { return false; }
+}
+static bool IsValidHungarianPhone(string phone)
+{
+    var compact = new StringBuilder(phone.Length);
+    foreach (var character in phone)
+    {
+        if (character is >= '0' and <= '9' || character == '+' && compact.Length == 0) compact.Append(character);
+        else if (!char.IsWhiteSpace(character) && character is not ('(' or ')' or '.' or '-')) return false;
+    }
+
+    var normalized = compact.ToString();
+    if (normalized.StartsWith("0036", StringComparison.Ordinal)) normalized = "+36" + normalized[4..];
+    else if (normalized.StartsWith("06", StringComparison.Ordinal)) normalized = "+36" + normalized[2..];
+    if (!normalized.StartsWith("+36", StringComparison.Ordinal)) return false;
+
+    var nationalNumber = normalized[3..];
+    return nationalNumber.Length is 8 or 9
+        && nationalNumber[0] is >= '1' and <= '9'
+        && nationalNumber.All(character => character is >= '0' and <= '9');
 }
 
 static string? ValidateShoe(ShoeInput input, Shoe? existing)

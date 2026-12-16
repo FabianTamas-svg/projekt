@@ -302,6 +302,25 @@ test("GET /api/health állapotot ad vissza", async () => {
   assert.equal(body.status, "ok");
 });
 
+test("rendeléskor elutasítja a hibás magyar telefonszámot", async () => {
+  const response = await fetch(`${baseUrl}/api/orders`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      customerName: "Teszt Vásárló",
+      customerEmail: "vasarlo@example.test",
+      customerPhone: "06 30 123",
+      shippingAddress: "Váci út 45.",
+      shippingCity: "Budapest",
+      shippingPostal: "1134",
+      items: [{ shoeId: "1", size: 42, quantity: 1 }]
+    })
+  });
+  const body = await response.json();
+  assert.equal(response.status, 400);
+  assert.match(body.error, /érvényes magyar telefonszám/);
+});
+
 test("POST /api/promo/validate ellenőrzi a kuponkódokat és minimum összeget", async () => {
   const validRes = await fetch(`${baseUrl}/api/promo/validate`, {
     method: "POST",

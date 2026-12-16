@@ -220,7 +220,7 @@ html.theme-transitioning *::after {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
 }
 
 .account-nav-link,
@@ -2604,7 +2604,7 @@ html.theme-transitioning *::after {
 
   .nav-actions {
     flex-shrink: 0;
-    gap: 10px;
+    gap: 6px;
   }
 
   .brand {

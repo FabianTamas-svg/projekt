@@ -233,8 +233,8 @@ onMounted(async () => {
       <a class="brand" href="/"><img class="brand-mark" src="/cipo_logo.png" alt=""/>Stride<span>Lab</span></a>
       <nav class="main-nav" aria-label="Fő navigáció"><a href="/">Főoldal</a><a href="/#cipok">Katalógus</a><a href="/#valaszto">Cipőválasztó</a><a href="/#jellemzok">Előnyök</a><a href="/about">Rólunk</a><a href="/#kapcsolat">Kapcsolat</a></nav>
       <div class="nav-actions">
-        <a class="account-nav-link" :href="user ? '/account' : '/login'">{{ user?.displayName || 'Belépés' }}</a>
-        <a v-if="user?.role==='admin'" class="admin-nav-link" href="/admin">Admin</a>
+        <a class="account-nav-link" :href="user ? '/account' : '/login'">{{ user?.role === 'admin' ? 'Fiók' : user?.displayName || 'Belépés' }}</a>
+        <a v-if="user?.role==='admin' && page !== 'admin'" class="admin-nav-link" href="/admin">Admin</a>
         <button class="icon-pill-btn" type="button" aria-label="Kedvencek" @click="scrollToCatalog">♡ <span class="pill-label">Kedvencek</span><span class="count-badge">{{ wishlist.length }}</span></button>
         <button class="nav-button" type="button" @click="cartOpen=true">Kosár <span>{{ cartCount }}</span></button>
         <button class="theme-toggle" type="button" aria-label="Éjszakai mód váltása" @click="toggleTheme">Éjszakai mód</button>
@@ -274,7 +274,45 @@ onMounted(async () => {
   </main>
   <footer class="site-footer"><div class="container"><a class="brand" href="/"><img class="brand-mark" src="/cipo_logo.png" alt=""/>Stride<span>Lab</span></a><p>Futás, amely minden lépésnél továbbvisz.</p><a href="/about">Rólunk</a><a href="/login">Fiók</a></div></footer>
 
-  <div v-if="cartOpen" class="vue-overlay" @click.self="cartOpen=false"><section class="vue-modal"><button class="modal-close" aria-label="Bezárás" @click="cartOpen=false">×</button><h2>Bevásárlókosár</h2><p v-if="!cart.length">A kosarad jelenleg üres.</p><template v-else><div v-for="item in cart" :key="`${item.id}-${item.size}`" class="order-item-row"><span>{{ itemName(item) }} · EU {{ item.size }}<small class="cart-quantity"><button @click="changeQuantity(item,-1)">−</button>{{ item.quantity }}<button @click="changeQuantity(item,1)">+</button><button class="danger-action" @click="removeCartItem(item)">Eltávolítás</button></small></span><strong>{{ price((byId(item.id)?.price||item.price)*item.quantity) }}</strong></div><form class="promo-form" @submit.prevent="validatePromo"><input v-model="promoCode" placeholder="Kuponkód"/><button class="secondary-btn">Kupon beváltása</button></form><p>Részösszeg: {{ price(subtotal) }} · Szállítás: {{ shipping?price(shipping):'Ingyenes' }} · Kedvezmény: −{{ price(discount) }}</p><h3>Fizetendő: {{ price(total) }}</h3><h3>Szállítási adatok</h3><form class="checkout-form" @submit.prevent="placeOrder"><label>Név<input v-model="orderForm.customerName" required/></label><label>E-mail<input v-model="orderForm.customerEmail" type="email" required/></label><label>Telefon<input v-model="orderForm.customerPhone" required/></label><label>Irányítószám<input v-model="orderForm.shippingPostal" required/></label><label>Város<input v-model="orderForm.shippingCity" required/></label><label>Cím / átvételi pont<input v-model="orderForm.shippingAddress" required minlength="4"/></label><label>Szállítás<select v-model="orderForm.shippingMethod"><option>Házhozszállítás</option><option>Csomagpont</option></select></label><label>Fizetés<select v-model="orderForm.paymentMethod"><option>Utánvét</option><option>Online bankkártya</option><option>Előre utalás</option></select></label><button class="primary-btn" type="submit">Megrendelés leadása</button></form></template></section></div>
+  <div v-if="cartOpen" class="vue-overlay" @click.self="cartOpen=false">
+    <section class="vue-modal">
+      <button class="modal-close" aria-label="Bezárás" @click="cartOpen=false">×</button>
+      <h2>Bevásárlókosár</h2>
+      <p v-if="!cart.length">A kosarad jelenleg üres.</p>
+      <template v-else>
+        <div v-for="item in cart" :key="`${item.id}-${item.size}`" class="order-item-row">
+          <span>
+            {{ itemName(item) }} · EU {{ item.size }}
+            <small class="cart-quantity">
+              <button @click="changeQuantity(item,-1)">−</button>
+              {{ item.quantity }}
+              <button @click="changeQuantity(item,1)">+</button>
+              <button class="danger-action" @click="removeCartItem(item)">Eltávolítás</button>
+            </small>
+          </span>
+          <strong>{{ price((byId(item.id)?.price||item.price)*item.quantity) }}</strong>
+        </div>
+        <form class="promo-form" @submit.prevent="validatePromo">
+          <input v-model="promoCode" placeholder="Kuponkód"/>
+          <button class="secondary-btn">Kupon beváltása</button>
+        </form>
+        <p>Részösszeg: {{ price(subtotal) }} · Szállítás: {{ shipping?price(shipping):'Ingyenes' }} · Kedvezmény: −{{ price(discount) }}</p>
+        <h3>Fizetendő: {{ price(total) }}</h3>
+        <h3>Szállítási adatok</h3>
+        <form class="checkout-form" @submit.prevent="placeOrder">
+          <label>Név<input v-model="orderForm.customerName" autocomplete="name" placeholder="Teljes név" required/></label>
+          <label>E-mail<input v-model="orderForm.customerEmail" type="email" autocomplete="email" placeholder="pelda@email.hu" required/></label>
+          <label>Telefon<input v-model="orderForm.customerPhone" type="tel" inputmode="tel" autocomplete="tel" pattern="(?:\+36|0036|06)[0-9 ().-]{8,14}" title="Magyar telefonszám, például +36 30 123 4567" placeholder="Pl.: +36 30 123 4567" required/></label>
+          <label>Irányítószám<input v-model="orderForm.shippingPostal" autocomplete="postal-code" placeholder="Pl.: 1051" required/></label>
+          <label>Város<input v-model="orderForm.shippingCity" autocomplete="address-level2" placeholder="Pl.: Budapest" required/></label>
+          <label>Cím / átvételi pont<input v-model="orderForm.shippingAddress" autocomplete="street-address" placeholder="Utca, házszám, emelet/ajtó" required minlength="4"/></label>
+          <label>Szállítás<select v-model="orderForm.shippingMethod"><option>Házhozszállítás</option><option>Csomagpont</option></select></label>
+          <label>Fizetés<select v-model="orderForm.paymentMethod"><option>Utánvét</option><option>Online bankkártya</option><option>Előre utalás</option></select></label>
+          <button class="primary-btn" type="submit">Megrendelés leadása</button>
+        </form>
+      </template>
+    </section>
+  </div>
   <div v-if="selectedShoe" class="vue-overlay" @click.self="selectedShoe=null"><section class="vue-modal"><button class="modal-close" @click="selectedShoe=null">×</button><img class="detail-image" :src="selectedShoe.image" :alt="selectedShoe.name"/><p class="eyebrow dark">{{ selectedShoe.brand }} · {{ selectedShoe.category }}</p><h2>{{ selectedShoe.name }}</h2><p>{{ selectedShoe.description }}</p><p>{{ selectedShoe.weightG }} g · {{ selectedShoe.dropMm }} mm drop · {{ selectedShoe.surface }}</p><strong>{{ price(selectedShoe.price) }}</strong><button class="primary-btn" :disabled="selectedShoe.stock<=0" @click="addToCart(selectedShoe,selectedShoe.sizes?.[0]||42);selectedShoe=null">Kosárba teszem</button><h3>Vásárlói vélemények ({{ selectedShoe.reviewCount||shoeReviews.length }})</h3><article v-for="review in shoeReviews" :key="review.id" class="order-card"><div class="order-card-head"><strong>{{ review.authorName }}</strong><span>★ {{ review.rating }}/5</span></div><p>{{ review.comment }}</p><small>{{ new Date(review.createdAt).toLocaleDateString('hu-HU') }}<span v-if="review.verified"> · Vásárló</span></small></article><p v-if="!shoeReviews.length">Még nincs értékelés. Írd meg elsőként a véleményed!</p><form class="auth-form" @submit.prevent="submitReview"><label>Név<input v-model="reviewForm.authorName" required maxlength="60"/></label><label>Értékelés<select v-model.number="reviewForm.rating"><option v-for="rating in [5,4,3,2,1]" :key="rating" :value="rating">{{ rating }} csillag</option></select></label><label class="full-width">Vélemény<textarea v-model="reviewForm.comment" required minlength="5" maxlength="600" rows="3"></textarea></label><button class="primary-btn">Vélemény elküldése</button></form></section></div>
   <div v-if="trackingOpen" class="vue-overlay" @click.self="trackingOpen=false"><section class="vue-modal"><button class="modal-close" @click="trackingOpen=false">×</button><h2>Rendeléskövetés</h2><form class="auth-form" @submit.prevent="trackOrder"><label>Rendelésszám<input v-model="trackingForm.orderNumber" required/></label><label>Rendeléshez használt e-mail<input v-model="trackingForm.email" type="email" required/></label><button class="primary-btn">Állapot lekérdezése</button></form></section></div>
 </template>
