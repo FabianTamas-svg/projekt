@@ -272,6 +272,14 @@ test("a Vue SPA build tartalmazza a futó frontend JavaScript bundle-t", async (
   assert.match(bundle, /stridelab-theme/);
 });
 
+test("GET /cipo_logo.png az új márkalogót PNG-ként szolgálja ki", async () => {
+  const response = await fetch(`${baseUrl}/cipo_logo.png`);
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type"), /image\/png/);
+  const image = Buffer.from(await response.arrayBuffer());
+  assert.deepEqual(image.subarray(0, 8), Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+});
+
 test("az akciós ár nem lehet magasabb az eredeti árnál", async () => {
   const response = await fetch(`${baseUrl}/api/shoes`, {
     method: "POST",

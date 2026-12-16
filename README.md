@@ -109,6 +109,7 @@ A szkript lefordítja a Vue frontendet, publish mappát készít a C# REST backe
 
 ## Dokumentáció és beadási csomag
 
+- [docs/StrideLab_vezetosegi_bemutato.pptx](docs/StrideLab_vezetosegi_bemutato.pptx) - vezetői projektbemutató a felhasználói folyamatról, architektúráról, készültségről és a pilot előtti döntési pontokról
 - [docs/StrideLab_projektbemutatas.docx](docs/StrideLab_projektbemutatas.docx) - projektbemutató a célokról, funkciókról, technológiákról és a futó webalkalmazás képernyőképeiről; a Clean Architecture rétegeinek StrideLabra vetítésével és egy új funkció rétegenkénti fejlesztési példájával
 - [docs/stridelab-web-fooldal.png](docs/stridelab-web-fooldal.png) - képernyőkép a weboldal főoldaláról
 - [docs/stridelab-web-katalogus.png](docs/stridelab-web-katalogus.png) - képernyőkép a termékkatalógusról és a szűrőkről

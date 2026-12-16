@@ -39,6 +39,7 @@
 .site-footer { padding: 2.5rem 0; background: #111923; color: #d3dae2; }
 .site-footer .container { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
 .site-footer a { color: inherit; }
+.mobile-account-link { display: none; }
 .vue-overlay { position: fixed; z-index: 1000; inset: 0; padding: 1rem; background: #11192399; display: grid; place-items: center; overflow-y: auto; }
 .vue-modal { position: relative; width: min(100%, 680px); max-height: 92vh; overflow-y: auto; padding: 2rem; border-radius: 20px; background: var(--panel); color: var(--text); box-shadow: var(--shadow); }
 .vue-modal .modal-close { position: absolute; top: .7rem; right: 1rem; }
@@ -53,4 +54,7 @@
   .vue-modal { padding: 1.4rem; }
   .vue-modal > strong + .primary-btn { margin: .75rem 0 0; }
   .order-card-head, .order-card-foot, .order-item-row { align-items: flex-start; }
+}
+@media (max-width: 520px) {
+  .mobile-nav .mobile-account-link { display: block; }
 }

@@ -300,7 +300,7 @@ app.MapMethods("/{**path}", ["GET", "HEAD"], async (HttpContext context, string?
     context.Response.ContentType = Path.GetExtension(fullPath) switch
     {
         ".html" => "text/html; charset=utf-8", ".js" => "text/javascript; charset=utf-8", ".css" => "text/css; charset=utf-8",
-        ".json" => "application/json; charset=utf-8", ".svg" => "image/svg+xml", _ => "application/octet-stream"
+        ".json" => "application/json; charset=utf-8", ".svg" => "image/svg+xml", ".png" => "image/png", _ => "application/octet-stream"
     };
     if (HttpMethods.IsHead(context.Request.Method)) return Results.Empty;
     await context.Response.SendFileAsync(fullPath);
@@ -427,6 +427,7 @@ static class StaticFiles
         ["/"] = "index.html", ["/index.html"] = "index.html", ["/about"] = "index.html", ["/about.html"] = "index.html",
         ["/login"] = "index.html", ["/login.html"] = "index.html", ["/admin/login"] = "index.html",
         ["/register"] = "index.html", ["/register.html"] = "index.html", ["/account"] = "index.html", ["/account.html"] = "index.html",
-        ["/admin"] = "index.html", ["/admin.html"] = "index.html", ["/favicon.svg"] = "favicon.svg"
+        ["/admin"] = "index.html", ["/admin.html"] = "index.html", ["/favicon.svg"] = "favicon.svg",
+        ["/cipo_logo.png"] = "cipo_logo.png"
     };
 }
