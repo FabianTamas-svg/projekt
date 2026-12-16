@@ -687,6 +687,7 @@ html.theme-transitioning *::after {
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.1fr) auto;
   align-items: end;
   gap: 14px;
+  margin-top: 16px;
   padding: 18px;
   background: var(--panel);
   border: 1px solid var(--line);
