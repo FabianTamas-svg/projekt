@@ -2551,6 +2551,43 @@ html.theme-transitioning *::after {
   }
 }
 
+@media (min-width: 1801px) {
+  .nav-wrap {
+    gap: 12px;
+  }
+
+  .brand,
+  .nav-actions {
+    flex-shrink: 0;
+  }
+
+  .main-nav {
+    gap: 10px;
+    font-size: 0.82rem;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
+
+  .account-nav-link,
+  .admin-nav-link {
+    padding-inline: 6px;
+  }
+
+  .icon-pill-btn {
+    padding-inline: 0.65rem;
+  }
+
+  .nav-button {
+    padding-inline: 0.9rem;
+  }
+
+  .theme-toggle {
+    padding-inline: 0.7rem;
+  }
+}
+
 @media (max-width: 980px) {
   .hero-grid,
   .contact-layout,
